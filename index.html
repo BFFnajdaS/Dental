@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klinik Pergigian Seri Damansara | Petaling Jaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0077B6;
+      --primary-dark: #005f8f;
+      --accent: #00B4D8;
+      --bg-light: #F0F9FF;
+      --bg-white: #ffffff;
+      --text-dark: #1a2e3b;
+      --text-mid: #4a6070;
+      --text-light: #ffffff;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(0,119,182,0.12);
+      --transition: all 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: var(--text-dark); background: var(--bg-white); line-height: 1.6; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--bg-white);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 0 1.25rem;
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .logo-icon {
+      width: 38px; height: 38px; background: var(--primary); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1.1rem;
+    }
+    .logo-text { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; color: var(--primary); line-height: 1.2; }
+    .logo-text span { display: block; font-weight: 600; font-size: 0.72rem; color: var(--text-mid); }
+
+    nav { display: none; }
+    nav a { font-size: 0.88rem; font-weight: 600; color: var(--text-dark); text-decoration: none; margin-left: 1.6rem; transition: var(--transition); }
+    nav a:hover { color: var(--primary); }
+
+    .header-cta {
+      background: var(--primary); color: white; padding: 0.5rem 1rem;
+      border-radius: 50px; font-size: 0.82rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap; transition: var(--transition);
+    }
+    .header-cta:hover { background: var(--primary-dark); }
+
+    .burger { cursor: pointer; display: flex; flex-direction: column; gap: 5px; padding: 4px; }
+    .burger span { display: block; width: 24px; height: 2px; background: var(--text-dark); border-radius: 2px; transition: var(--transition); }
+
+    .mobile-nav { display: none; background: var(--bg-white); border-top: 1px solid #e5eef4; padding: 1rem 1.25rem; }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a { display: block; padding: 0.6rem 0; font-weight: 600; color: var(--text-dark); text-decoration: none; border-bottom: 1px solid #eef4f8; }
+
+    @media (min-width: 768px) {
+      nav { display: flex; align-items: center; }
+      .burger { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #004e8a 60%, var(--accent) 100%);
+      min-height: 90vh; display: flex; align-items: center;
+      padding: 5rem 1.25rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.06); border-radius: 50%;
+    }
+    #hero::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.04); border-radius: 50%;
+    }
+    .hero-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.2); color: white;
+      padding: 0.3rem 0.9rem; border-radius: 50px; font-size: 0.78rem;
+      font-weight: 600; margin-bottom: 1.25rem; letter-spacing: 0.05em;
+    }
+    #hero h1 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      color: white; line-height: 1.15; margin-bottom: 1rem;
+    }
+    #hero p {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: rgba(255,255,255,0.88); max-width: 520px; margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-primary {
+      background: white; color: var(--primary);
+      padding: 0.8rem 1.6rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      transition: var(--transition); box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.7); color: white;
+      padding: 0.8rem 1.6rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* ── SERVICES ── */
+    #services { padding: 4rem 1.25rem; background: var(--bg-light); }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    .section-label {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .section-header h2 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: clamp(1.6rem, 4vw, 2.2rem); color: var(--text-dark);
+    }
+    .section-header p { color: var(--text-mid); margin-top: 0.5rem; font-size: 0.95rem; }
+
+    .services-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1.25rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+    @media (min-width: 600px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 900px) { .services-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .service-card {
+      background: white; border-radius: var(--radius);
+      padding: 1.75rem 1.5rem; box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary); transition: var(--transition);
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,119,182,0.18); }
+    .service-icon {
+      width: 50px; height: 50px; background: var(--bg-light);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .service-card h3 { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .service-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    #about { padding: 4rem 1.25rem; background: white; }
+    .about-inner { max-width: 1100px; margin: 0 auto; }
+    .stats-row {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 768px) { .stats-row { grid-template-columns: repeat(4, 1fr); } }
+    .stat-box {
+      text-align: center; padding: 1.5rem 1rem;
+      background: var(--bg-light); border-radius: var(--radius);
+    }
+    .stat-box .num {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: 2rem; color: var(--primary); line-height: 1;
+    }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--text-mid); margin-top: 0.25rem; }
+
+    .about-cols { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .about-cols { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .about-cols h2 {
+      font-family: 'Nunito', sans-serif; font-weight: 800;
+      font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: 1rem;
+    }
+    .about-cols p { color: var(--text-mid); margin-bottom: 1.25rem; font-size: 0.95rem; }
+
+    .team-circles { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .team-circle {
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    }
+    .circle-avatar {
+      width: 70px; height: 70px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.2rem; color: white;
+    }
+    .team-circle span { font-size: 0.75rem; color: var(--text-mid); font-weight: 600; text-align: center; max-width: 80px; }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.92rem; }
+    .check-list li::before { content: '✓'; color: var(--primary); font-weight: 800; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── CONTACT ── */
+    #contact { padding: 4rem 1.25rem; background: var(--primary); }
+    .contact-inner { max-width: 1100px; margin: 0 auto; }
+    .contact-inner .section-header h2 { color: white; }
+    .contact-inner .section-label { color: rgba(255,255,255,0.7); }
+    .contact-inner .section-header p { color: rgba(255,255,255,0.8); }
+
+    .contact-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+    .contact-info { color: white; }
+    .contact-info h3 { font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.2rem; margin-bottom: 1.25rem; }
+    .info-row { display: flex; gap: 0.75rem; margin-bottom: 1rem; align-items: flex-start; }
+    .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .info-row p { font-size: 0.9rem; color: rgba(255,255,255,0.9); line-height: 1.5; }
+    .info-row a { color: white; text-decoration: underline; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .hours-table td { padding: 0.4rem 0; font-size: 0.88rem; color: rgba(255,255,255,0.9); }
+    .hours-table td:last-child { text-align: right; font-weight: 600; }
+    .hours-table tr:not(:last-child) td { border-bottom: 1px solid rgba(255,255,255,0.12); }
+
+    .map-wrapper { border-radius: var(--radius); overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+    .map-wrapper iframe { display: block; width: 100%; height: 320px; border: 0; }
+
+    .emergency-box {
+      margin-top: 1.5rem; padding: 1rem 1.25rem;
+      background: rgba(255,255,255,0.15); border-radius: var(--radius);
+      border-left: 4px solid var(--accent);
+      font-size: 0.88rem; color: white;
+    }
+    .emergency-box a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #001e30; color: rgba(255,255,255,0.6);
+      text-align: center; padding: 1.5rem 1.25rem;
+      font-size: 0.82rem;
+    }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+
+    /* ── WHATSAPP FAB ── */
+    #wa-fab {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none; transition: var(--transition);
+      animation: fabPulse 2.5s infinite;
+    }
+    #wa-fab:hover { transform: scale(1.1); }
+    #wa-fab svg { width: 30px; height: 30px; }
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🦷</div>
+      <div class="logo-text">
+        Klinik Pergigian
+        <span>Seri Damansara</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#services">Perkhidmatan</a>
+      <a href="#about">Tentang Kami</a>
+      <a href="#contact">Hubungi</a>
+      <a href="https://wa.me/60179234516?text=Salam%2C%20saya%20ingin%20buat%20temujanji." class="header-cta" target="_blank">WhatsApp Kami</a>
+    </nav>
+    <div class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services">Perkhidmatan</a>
+    <a href="#about">Tentang Kami</a>
+    <a href="#contact">Hubungi Kami</a>
+    <a href="https://wa.me/60179234516?text=Salam%2C%20saya%20ingin%20buat%20temujanji." target="_blank">WhatsApp Kami</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✨ Klinik Pergigian Bertauliah — Petaling Jaya</div>
+    <h1>Senyum Lebih Cerah,<br>Hidup Lebih Sihat</h1>
+    <p>Rawatan pergigian profesional untuk seluruh keluarga. Teknologi moden, doktor berpengalaman, harga berpatutan di PJ.</p>
+    <div class="hero-btns">
+      <a href="tel:+60179234516" class="btn-primary">📞 017-923 4516</a>
+      <a href="https://wa.me/60179234516?text=Salam%2C%20saya%20ingin%20buat%20temujanji." class="btn-outline" target="_blank">💬 WhatsApp Temujanji</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label">Perkhidmatan Kami</div>
+    <h2>Rawatan Pergigian Lengkap</h2>
+    <p>Dari pemeriksaan rutin hingga rawatan pakar — semua di bawah satu bumbung.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🧹</div>
+      <h3>Pembersihan & Scaling</h3>
+      <p>Pembersihan plak profesional dan pemolesan untuk kebersihan mulut yang berkekalan.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Pemutihan Gigi</h3>
+      <p>Rawatan pemutihan laser dalam kerusi — hasilnya sehingga 8 ton lebih cerah dalam satu sesi.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">😬</div>
+      <h3>Pendakap & Aligner</h3>
+      <p>Pilihan pendakap logam, seramik dan clear aligner untuk senyuman yang lebih teratur.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔬</div>
+      <h3>Rawatan Saluran Akar</h3>
+      <p>Rawatan endodontik tanpa sakit menggunakan instrumen berputar dan X-ray digital.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🦿</div>
+      <h3>Implan Gigi</h3>
+      <p>Implan titanium kekal menggantikan gigi hilang dengan estetik semula jadi yang tahan lama.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👨‍👩‍👧</div>
+      <h3>Pergigian Kanak-Kanak</h3>
+      <p>Persekitaran mesra kanak-kanak dengan pendekatan lembut untuk pengalaman positif pertama mereka.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="stats-row">
+      <div class="stat-box"><div class="num">15+</div><div class="lbl">Tahun Berkhidmat</div></div>
+      <div class="stat-box"><div class="num">8,000+</div><div class="lbl">Pesakit Berdaftar</div></div>
+      <div class="stat-box"><div class="num">4</div><div class="lbl">Doktor Pakar</div></div>
+      <div class="stat-box"><div class="num">4.9★</div><div class="lbl">Rating Google</div></div>
+    </div>
+    <div class="about-cols">
+      <div>
+        <h2>Mengapa Pilih Klinik Pergigian Seri Damansara?</h2>
+        <p>Kami telah menjaga senyuman keluarga di Petaling Jaya selama lebih 15 tahun. Klinik kami menggunakan teknologi terkini dengan pendekatan yang mesra dan teliti.</p>
+        <ul class="check-list">
+          <li>Doktor pergigian berlesen MOH Malaysia</li>
+          <li>Peralatan digital X-ray & laser terkini</li>
+          <li>Persekitaran steril & bersih sepenuhnya</li>
+          <li>Bayaran ansuran tersedia (kad kredit & akaun)</li>
+          <li>Panel insurans utama diterima</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-family:'Nunito',sans-serif; font-weight:700; margin-bottom:1rem;">Pasukan Doktor Kami</h3>
+        <div class="team-circles">
+          <div class="team-circle">
+            <div class="circle-avatar" style="background:#0077B6;">DA</div>
+            <span>Dr. Azlan</span>
+          </div>
+          <div class="team-circle">
+            <div class="circle-avatar" style="background:#00B4D8;">NF</div>
+            <span>Dr. Nur Fatin</span>
+          </div>
+          <div class="team-circle">
+            <div class="circle-avatar" style="background:#004e8a;">RS</div>
+            <span>Dr. Ravi Suresh</span>
+          </div>
+          <div class="team-circle">
+            <div class="circle-avatar" style="background:#0096b4;">LM</div>
+            <span>Dr. Li Mei</span>
+          </div>
+        </div>
+        <p style="margin-top:1.25rem; color:var(--text-mid); font-size:0.88rem;">Semua doktor kami berdaftar dengan Majlis Pergigian Malaysia (MDC) dan mempunyai pengalaman bertahun-tahun dalam kepakaran masing-masing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <div class="section-label">Lokasi & Waktu</div>
+      <h2>Jumpa Kami di Petaling Jaya</h2>
+      <p>Walk-in diterima atau buat temujanji melalui WhatsApp.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Maklumat Klinik</h3>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <p>G-05, Jalan Gasing 14/1,<br>Petaling Jaya Utama,<br>46000 Petaling Jaya, Selangor</p>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <p><a href="tel:+60179234516">017-923 4516</a></p>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">💬</div>
+          <p><a href="https://wa.me/60179234516" target="_blank">wa.me/60179234516</a></p>
+        </div>
+        <table class="hours-table">
+          <tr><td>Isnin – Jumaat</td><td>9:00 pagi – 6:00 petang</td></tr>
+          <tr><td>Sabtu</td><td>9:00 pagi – 5:00 petang</td></tr>
+          <tr><td>Ahad</td><td>9:00 pagi – 1:00 tengah hari</td></tr>
+          <tr><td>Cuti Umum</td><td>Tutup</td></tr>
+        </table>
+        <div class="emergency-box">
+          Kecemasan pergigian? <a href="https://wa.me/60179234516?text=Kecemasan%20pergigian%2C%20saya%20perlukan%20bantuan%20segera." target="_blank">WhatsApp kami sekarang →</a>
+        </div>
+      </div>
+      <div class="map-wrapper">
+        <iframe src="https://maps.google.com/maps?q=3.1073,101.6272&z=16&output=embed" allowfullscreen loading="lazy" title="Lokasi Klinik Pergigian Seri Damansara"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Klinik Pergigian Seri Damansara. Semua hak terpelihara. &nbsp;|&nbsp;
+  <a href="tel:+60179234516">017-923 4516</a> &nbsp;|&nbsp; Petaling Jaya, Selangor</p>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a id="wa-fab" href="https://wa.me/60179234516?text=Salam%2C%20saya%20ingin%20bertanya%20tentang%20perkhidmatan%20klinik." target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mobileNav.classList.toggle('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+</script>
+</body>
+</html>
